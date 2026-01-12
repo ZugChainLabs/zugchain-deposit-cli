@@ -31,8 +31,8 @@ Download the latest pre-compiled binary for your operating system from the [Rele
 
 | Platform | Executable |
 |----------|------------|
-| **Windows** | `zugchain-deposit-cli-windows-amd64.exe` |
-| **Linux** | `zugchain-deposit-cli-linux-amd64` |
+| **Windows** | `zugchain-deposit-cli-windows-amd64.zip` |
+| **Linux** | `zugchain-deposit-cli-linux-amd64.tar.gz` |
 
 **Usage:**
 
@@ -42,10 +42,16 @@ Download the latest pre-compiled binary for your operating system from the [Rele
 
     ```bash
     # Windows
-    .\zugchain-deposit-cli-windows-amd64.exe new-mnemonic --num_validators=1 --chain=zugchain
+    1. Extract the zip file.
+    2. Open a terminal inside the extracted folder.
+    3. Run:
+    .\deposit.exe new-mnemonic --num_validators=1 --chain=zugchain
 
     # Linux
-    ./zugchain-deposit-cli-linux-amd64 new-mnemonic --num_validators=1 --chain=zugchain
+    1. Extract the tar.gz file.
+    2. Open a terminal inside the extracted folder.
+    3. Run:
+    ./deposit new-mnemonic --num_validators=1 --chain=zugchain
     ```
 
 ### Option B: Run from Source (Advanced)
