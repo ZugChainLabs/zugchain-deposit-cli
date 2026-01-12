@@ -1,7 +1,7 @@
 from typing import Dict, NamedTuple
 from eth_utils import decode_hex
 
-DEPOSIT_CLI_VERSION = '1.0.0'
+DEPOSIT_CLI_VERSION = '1.0.1'
 
 
 class BaseChainSetting(NamedTuple):
