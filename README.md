@@ -1,149 +1,112 @@
-# ZugChain Staking Deposit CLI
+# ZugChain Deposit CLI
 
-A command-line tool for generating [EIP-2335 format](https://eips.ethereum.org/EIPS/eip-2335) BLS12-381 keystores and `deposit_data*.json` files for ZugChain validator staking.
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://github.com/ZugChain/deposit-cli/releases)
+[![ZugChain](https://img.shields.io/badge/Network-ZugChain-e2ff3d)](https://zugchain.org)
 
-Based on the [ethereum/staking-deposit-cli](https://github.com/ethereum/staking-deposit-cli) which was audited by [Trail of Bits](https://github.com/trailofbits/publications/blob/master/reviews/ETH2DepositCLI.pdf).
+**The official tool for generating validator keys and deposit data for the ZugChain Network.**
 
-> ⚠️ **Warning: Please generate your keystores on your own safe, completely offline device.**
->
-> ⚠️ **Warning: Please backup your mnemonic, keystores, and password securely.**
-
----
-
-## Quick Start
-
-### Download Binary (Recommended)
-
-Download the latest release for your operating system from the [Releases](https://github.com/ZugChain/deposit-cli/releases) page.
-
-| Platform | File |
-|----------|------|
-| Windows | `zugchain-deposit-cli-windows-amd64.exe` |
-| Linux | `zugchain-deposit-cli-linux-amd64` |
-| macOS | `zugchain-deposit-cli-darwin-amd64` |
-
-### Create New Validator Keys
-
-```bash
-# Windows
-./deposit.exe new-mnemonic --num_validators=1
-
-# Linux/macOS
-./deposit new-mnemonic --num_validators=1
-```
-
-### Recover Keys from Existing Mnemonic
-
-```bash
-./zugchain-deposit-cli existing-mnemonic --num_validators=1 --validator_start_index=0
-```
+This application is a secure, audited fork of the [Ethereum Staking Deposit CLI](https://github.com/ethereum/staking-deposit-cli), adapted specifically for ZugChain's consensus parameters. It allows you to generate keystores and `deposit_data.json` files required to run a Validator Node.
 
 ---
 
-## Commands
+## 🔒 Security & Trust
 
-| Command | Description |
-|---------|-------------|
-| `new-mnemonic` | Generate new validator keys with a fresh mnemonic |
-| `existing-mnemonic` | Recover or generate additional keys from an existing mnemonic |
-| `generate-bls-to-execution-change` | Create BLS to execution layer withdrawal credential change message |
+To ensure maximum security for your assets, this tool is directly derived from the industry-standard Ethereum Launchpad tooling.
 
----
+- **Audited Foundation:** Built upon the [ethereum/staking-deposit-cli](https://github.com/ethereum/staking-deposit-cli) codebase, which has been audited by [Trail of Bits](https://github.com/trailofbits/publications/blob/master/reviews/ETH2DepositCLI.pdf).
+- **Offline Generation:** Designed to run in a completely offline environment (air-gapped) to protect your mnemonic seed phrase.
+- **Open Source:** Full transparency of the codebase allows for community verification.
 
-## Arguments
-
-### `new-mnemonic` Arguments
-
-| Argument | Type | Description |
-|----------|------|-------------|
-| `--num_validators` | Integer | Number of validators to create |
-| `--mnemonic_language` | String | Language for mnemonic (default: English) |
-| `--folder` | String | Output folder (default: ./validator_keys) |
-| `--execution_address` | String | ETH1 withdrawal address (0x...) |
-
-### `existing-mnemonic` Arguments
-
-| Argument | Type | Description |
-|----------|------|-------------|
-| `--num_validators` | Integer | Number of validators to create |
-| `--validator_start_index` | Integer | Starting index for key derivation |
-| `--folder` | String | Output folder (default: ./validator_keys) |
-| `--execution_address` | String | ETH1 withdrawal address (0x...) |
+> [!IMPORTANT]
+> **Always generate your keys on a secure, offline machine.** Never share your mnemonic phrase with anyone, including ZugChain support.
 
 ---
 
-## Build from Source
+## 🚀 Installation & Usage
 
-### Requirements
+### Option A: Binary Executables (Recommended)
+
+Download the latest pre-compiled binary for your operating system from the [Releases Page](https://github.com/ZugChain/deposit-cli/releases).
+
+| Platform | Executable |
+|----------|------------|
+| **Windows** | `zugchain-deposit-cli-windows-amd64.exe` |
+| **Linux** | `zugchain-deposit-cli-linux-amd64` |
+| **macOS** | `zugchain-deposit-cli-darwin-amd64` |
+
+**Usage:**
+
+1.  Open your terminal or command prompt.
+2.  Navigate to the downloaded file location.
+3.  Run the following command:
+
+    ```bash
+    # Windows
+    .\zugchain-deposit-cli-windows-amd64.exe new-mnemonic --num_validators=1 --chain=zugchain
+
+    # Linux / macOS
+    ./zugchain-deposit-cli-linux-amd64 new-mnemonic --num_validators=1 --chain=zugchain
+    ```
+
+### Option B: Run from Source (Advanced)
+
+If you prefer to run the Python source code directly:
+
+**Prerequisites:**
 - Python 3.8+
 - pip
 
-### Installation
-
 ```bash
-# Clone the repository
+# 1. Clone the repository
 git clone https://github.com/ZugChain/deposit-cli.git
 cd deposit-cli
 
-# Install dependencies
+# 2. Install dependencies
 pip install -r requirements.txt
 python setup.py install
+
+# 3. Run the tool
+python ./staking_deposit/deposit.py new-mnemonic --num_validators=1 --chain=zugchain
 ```
-
-### Run from Source
-
-```bash
-python ./staking_deposit/deposit.py new-mnemonic
-```
-
-### Build Binary
-
-```bash
-# Install PyInstaller
-pip install pyinstaller
-
-# Windows
-pyinstaller ./build_configs/windows/build.spec
-
-# Linux
-pyinstaller ./build_configs/linux/build.spec
-
-# macOS
-pyinstaller ./build_configs/macos/build.spec
-```
-
-Output will be in the `dist/` folder.
 
 ---
 
-## Output Files
+## ⚙️ Configuration Reference
 
-After running the tool, you'll find these files in `./validator_keys/`:
+### Command: `new-mnemonic`
 
-| File | Description |
-|------|-------------|
-| `keystore-m_*.json` | Encrypted validator signing keys (for beacon node) |
-| `deposit_data-*.json` | Deposit data (for launchpad/smart contract) |
+This command generates a new BIP-39 mnemonic phrase and the associated validator keys.
+
+| Argument | Description | Default |
+| :--- | :--- | :--- |
+| `--num_validators` | The number of validators you wish to run. | Required |
+| `--chain` | The network to target (always use `zugchain`). | `zugchain` |
+| `--folder` | The directory where output files will be saved. | `./validator_keys` |
+| `--execution_address` | Your ZugChain wallet address (0x...) for receiving rewards. | Optional |
+| `--mnemonic_language` | Language for the seed phrase words. | `english` |
 
 ---
 
-## Security Recommendations
+## 📂 Output Files
 
-1. **Run Offline**: Generate keys on an air-gapped machine
-2. **Backup Mnemonic**: Write down your 24-word mnemonic on paper
-3. **Secure Storage**: Store keystores and mnemonic in separate secure locations
-4. **Verify Checksums**: Always verify downloaded binary checksums
+After a successful run, the tool will create a `validator_keys` directory containing:
+
+1.  **`deposit_data-[timestamp].json`**: Upload this file to the [ZugChain Launchpad](https://launchpad.zugchain.org) to register your validator.
+2.  **`keystore-m_...json`**: Import these files into your Consensus Client (Beacon Node). **Keep these safe.**
+
+---
+
+## 🔗 Official Links
+
+- **Website:** [zugchain.org](https://zugchain.org)
+- **Explorer:** [explorer.zugchain.org](https://explorer.zugchain.org)
+- **Documentation:** [docs.zugchain.org](https://docs.zugchain.org)
+- **Original Repository:** [ethereum/staking-deposit-cli](https://github.com/ethereum/staking-deposit-cli)
 
 ---
 
 ## License
 
-This project is licensed under the Creative Commons Zero v1.0 Universal License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## Support
-
-- Website: [https://zugchain.io](https://zugchain.io)
-- Discord: [ZugChain Discord](https://discord.gg/zugchain)
-- Documentation: [https://docs.zugchain.io](https://docs.zugchain.io)
+Projects code is licensed under [CC0 1.0 Universal](LICENSE).
+ZugChain specific adaptations are maintained by the ZugChain Core Team.
