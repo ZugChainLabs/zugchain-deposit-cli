@@ -98,21 +98,48 @@ jobs:
             release/*.zip
             release/*.tar.gz
           body: |
-            ## ZugChain Deposit CLI ${{ github.ref_name }}
+            # 🚀 ZugChain Deposit CLI ${{ github.ref_name }}
+
+            **The official tool for generating validator keys for the ZugChain Network.**
             
-            ### Downloads
-            
-            | Platform | File |
+            This release includes critical updates for the ZugChain specific consensus parameters.
+
+            ---
+
+            ## 📦 Downloads
+
+            | Platform | Asset (Click to Download) |
             |----------|------|
-            | Windows | `zugchain-deposit-cli-${{ github.ref_name }}-windows-amd64.zip` |
-            | Linux | `zugchain-deposit-cli-${{ github.ref_name }}-linux-amd64.tar.gz` |
+            | **Windows** | [`zugchain-deposit-cli-${{ github.ref_name }}-windows-amd64.zip`](https://github.com/ZugChain/zugchain-deposit-cli/releases/download/${{ github.ref_name }}/zugchain-deposit-cli-${{ github.ref_name }}-windows-amd64.zip) |
+            | **Linux** | [`zugchain-deposit-cli-${{ github.ref_name }}-linux-amd64.tar.gz`](https://github.com/ZugChain/zugchain-deposit-cli/releases/download/${{ github.ref_name }}/zugchain-deposit-cli-${{ github.ref_name }}-linux-amd64.tar.gz) |
+
+            ---
+
+            ## ⚡ Quick Start
+
+            ### Windows
+            1. Download and extract the **.zip** file.
+            2. Open a terminal (PowerShell or CMD) in the extracted folder.
+            3. Run the generator:
+               ```powershell
+               .\deposit.exe new-mnemonic --num_validators=1 --chain=zugchain
+               ```
+
+            ### Linux
+            1. Download and extract the **.tar.gz** file.
+            2. Open a terminal in the extracted folder.
+            3. Run the generator:
+               ```bash
+               ./deposit new-mnemonic --num_validators=1 --chain=zugchain
+               ```
+
+            ---
+
+            ### 🔒 Integrity & Security
             
-            ### Usage
+            * **Audited Codebase:** Forked from the official ethereum/staking-deposit-cli.
+            * **Offline Capable:** Can be run on an air-gapped machine for maximum security.
             
-            ```bash
-            ./deposit new-mnemonic --num_validators=1 --chain=zugchain
-            ```
-            
-            See [README](https://github.com/CadaFinance/za#readme) for full documentation.
+            [View Full Documentation](https://github.com/ZugChain/zugchain-deposit-cli#readme)
           draft: false
           prerelease: false
