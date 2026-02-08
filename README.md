@@ -1,7 +1,7 @@
 # ZugChain Deposit CLI
 
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-blue)](https://github.com/ZugChain/deposit-cli/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-blue)](https://github.com/ZugChainLabs/zugchain-deposit-cli/releases)
 [![ZugChain](https://img.shields.io/badge/Network-ZugChain-e2ff3d)](https://zugchain.org)
 
 **The official tool for generating validator keys and deposit data for the ZugChain Network.**
@@ -27,7 +27,7 @@ To ensure maximum security for your assets, this tool is directly derived from t
 
 ### Option A: Binary Executables (Recommended)
 
-Download the latest pre-compiled binary for your operating system from the [Releases Page](https://github.com/ZugChain/zugchain-deposit-cli/releases).
+Download the latest pre-compiled binary for your operating system from the [Releases Page](https://github.com/ZugChainLabs/zugchain-deposit-cli/releases).
 
 | Platform | Executable |
 |----------|------------|
@@ -64,8 +64,8 @@ If you prefer to run the Python source code directly:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/ZugChain/deposit-cli.git
-cd deposit-cli
+git clone https://github.com/ZugChainLabs/zugchain-deposit-cli.git
+cd zugchain-deposit-cli
 
 # 2. Install dependencies
 pip install -r requirements.txt
